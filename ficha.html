@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ficha de Anamnese – Wind Blenda Beauty</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fff3f6;
+  --bg2:#fff9fb;
+  --pill:#f8cfdc;
+  --pill-txt:#7e2f48;
+  --rosa:#e25c86;
+  --rosa2:#c94c75;
+  --borda:#ffd9e5;
+  --txt:#333;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; padding:18px;
+  font-family:Poppins,system-ui,Arial,sans-serif;
+  color:var(--txt);
+  background:linear-gradient(180deg,var(--bg1),var(--bg2));
+}
+/* CONTAINER */
+.page{
+  max-width:930px; margin:0 auto; background:#fff;
+  border-radius:18px; box-shadow:0 12px 26px rgba(0,0,0,.08);
+  position:relative; overflow:hidden; border:1px solid var(--borda);
+}
+/* MARCA D’ÁGUA (usa a MESMA logo do rodapé) */
+.watermark{
+  position:absolute; inset:0; pointer-events:none;
+  background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAowAAAF/CAYAAADD3Zj8AAAQAElEQVR4Aey9B4BdR3kv/s3M6ef2bVp1y13uFriCEdgxCLABk00oMTFOogcEv8A/vLy8vCRCeekPAgk1CsUPQsvSjREYGwTY2BjkbuGqXrbefvqZmf93Vpa9kna1u9JKWslz9sw950z55pvftN98c+5d') center/48% no-repeat;
+  opacity:.1;
+  /* “apaga” o fundo preto da imagem mantendo tons claros */
+  mix-blend-mode:screen;
+  z-index:0;
+}
+header{position:relative; z-index:1; text-align:center; padding:22px 22px 8px}
+header h1{margin:0; font-weight:800; color:var(--rosa2); letter-spacing:.4px; font-size:28px}
+header p{margin:6px 0 18px; color:#9b4b63; font-weight:600}
+
+.section{position:relative; z-index:1; margin:16px 18px; padding:16px; border:1px solid var(--borda); border-radius:16px; background:#fff}
+.pill{
+  display:inline-block; background:var(--pill); color:var(--pill-txt);
+  font-weight:700; padding:8px 14px; border-radius:999px; margin:-6px 0 12px;
+}
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media (max-width:740px){ .grid{grid-template-columns:1fr} }
+
+label{font-weight:600; font-size:14px}
+input[type="text"],input[type="tel"],input[type="email"],input[type="number"],textarea{
+  width:100%; margin-top:6px; padding:10px 12px; font-size:14px;
+  border:1px dashed #f1a7bd; border-radius:10px; outline:none; background:#fff;
+}
+textarea{min-height:76px; resize:vertical}
+
+.inline{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 10px}
+.chip{
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid #f5bfd0; padding:7px 10px; border-radius:10px; background:#fff;
+  font-size:14px;
+}
+.declaracao{
+  background:#fff7f9; border:1px solid #ffd6e3; border-radius:12px; padding:12px; margin-top:10px;
+}
+.declaracao h4{margin:0 0 6px; color:#9a3957}
+.declaracao p{margin:0; font-size:13px; color:#7a5b64}
+
+footer{position:relative; z-index:1; padding:6px 18px 22px; text-align:center}
+.footer-logo{
+  width:200px; margin:0 auto 10px; display:block;
+  /* remove o fundo preto no rodapé também */
+  mix-blend-mode:screen;
+}
+.assinaturas{
+  display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px;
+}
+.ass-line{
+  height:42px; border-bottom:1.5px dashed #f1a8bc; display:flex; align-items:end; justify-content:center; font-size:12px; color:#a0667a;
+}
+.btn{
+  margin-top:14px; background:var(--rosa); color:#fff; border:0; border-radius:999px; padding:10px 18px; font-weight:700; cursor:pointer;
+  box-shadow:0 8px 18px rgba(226,92,134,.25);
+}
+.btn:hover{background:var(--rosa2)}
+.small{font-size:12px; color:#8a6a74}
+</style>
+</head>
+<body>
+<form class="page" onsubmit="event.preventDefault();window.print()">
+  <!-- Marca d’água -->
+  <div class="watermark" aria-hidden="true"></div>
+
+  <header>
+    <h1>FICHA DE ANAMNESE</h1>
+    <p>Design de sobrancelha ou henna</p>
+  </header>
+
+  <!-- DADOS PESSOAIS -->
+  <section class="section">
+    <span class="pill">Dados pessoais</span>
+    <div class="grid">
+      <div><label>Nome:</label><input type="text" name="nome"></div>
+      <div><label>Idade:</label><input type="number" name="idade" min="0"></div>
+      <div><label>Endereço:</label><input type="text" name="endereco"></div>
+      <div><label>Fone:</label><input type="tel" name="fone"></div>
+      <div><label>Estilo musical:</label><input type="text" name="estilo_musical"></div>
+      <div><label>E-mail:</label><input type="email" name="email"></div>
+    </div>
+  </section>
+
+  <!-- QUESTIONÁRIO -->
+  <section class="section">
+    <span class="pill">Questionário</span>
+
+    <label>Tipo de pele</label>
+    <div class="inline">
+      <label class="chip"><input type="radio" name="tipo_pele" value="oleosa"> Oleosa ( )</label>
+      <label class="chip"><input type="radio" name="tipo_pele" value="mista"> mista ( )</label>
+      <label class="chip"><input type="radio" name="tipo_pele" value="seca"> seca ( )</label>
+      <label class="chip"><input type="radio" name="tipo_pele" value="normal"> Normal ( )</label>
+    </div>
+
+    <label>Características</label>
+    <div class="inline">
+      <label class="chip"><input type="checkbox" name="caracteristicas" value="acne"> acne ( )</label>
+      <label class="chip"><input type="checkbox" name="caracteristicas" value="cicatriz"> cicatriz ( )</label>
+      <label class="chip"><input type="checkbox" name="caracteristicas" value="manchas"> manchas ( )</label>
+      <label class="chip"><input type="checkbox" name="caracteristicas" value="normal"> Normal ( )</label>
+    </div>
+
+    <label>Alergia a cera?</label>
+    <div class="inline">
+      <label class="chip"><input type="radio" name="alergia_cera" value="sim"> SIM ( )</label>
+      <label class="chip"><input type="radio" name="alergia_cera" value="nao"> NÃO ( )</label>
+    </div>
+
+    <label>Psoríase ou caspa?</label>
+    <div class="inline">
+      <label class="chip"><input type="radio" name="psoriase_caspa" value="sim"> SIM ( )</label>
+      <label class="chip"><input type="radio" name="psoriase_caspa" value="nao"> NÃO ( )</label>
+    </div>
+
+    <label>Alergia a algum tipo de cosmético?</label>
+    <div class="inline">
+      <label class="chip"><input type="radio" name="alergia_cosmetico" value="sim"> SIM ( )</label>
+      <label class="chip"><input type="radio" name="alergia_cosmetico" value="nao"> NÃO ( )</label>
+      <input type="text" name="qual_cosmetico" placeholder="QUAL?" style="flex:1; min-width:220px">
+    </div>
+
+    <label>Micropigmentação recente?</label>
+    <div class="inline">
+      <label class="chip"><input type="radio" name="micro_recente" value="sim"> SIM ( )</label>
+      <label class="chip"><input type="radio" name="micro_recente" value="nao"> NÃO ( )</label>
+    </div>
+
+    <label>Possui queda de pelos?</label>
+    <div class="inline">
+      <label class="chip"><input type="radio" name="queda_pelos" value="sim"> SIM ( )</label>
+      <label class="chip"><input type="radio" name="queda_pelos" value="nao"> NÃO ( )</label>
+    </div>
+
+    <label>Informação adicional</label>
+    <textarea name="info_adicional"></textarea>
+
+    <div class="declaracao">
+      <h4>DECLARAÇÃO DE RESPONSABILIDADE</h4>
+      <p>
+        As declarações prestadas acima são verdadeiras e de inteira responsabilidade do cliente.
+        Não podendo o(a) profissional ser responsabilizado(a) por quaisquer ocorrência alérgica.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <!-- MESMA LOGO no rodapé -->
+    <img class="footer-logo" alt="Wind Blenda Beauty"
+         src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAowAAAF/CAYAAADD3Zj8AAAQAElEQVR4Aey9B4BdR3kv/s3M6ef2bVp1y13uFriCEdgxCLABk00oMTFOogcEv8A/vLy8vCRCeekPAgk1CsUPQsvSjREYGwTY2BjkbuGqXrbefvqZmf93Vpa9kna1u9JKWslz9sw950z55pvftN98c+5d">
+    <div class="assinaturas">
+      <div class="ass-line">Assinatura do(a) Cliente</div>
+      <div class="ass-line">Assinatura do(a) Profissional</div>
+    </div>
+    <button type="submit" class="btn">Imprimir / Guardar PDF</button>
+    <div class="small" style="margin-top:8px">Preencha no telemóvel/PC e guarde como PDF.</div>
+  </footer>
+</form>
+</body>
+</html>
+
